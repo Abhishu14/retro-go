@@ -10,12 +10,14 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Restore Main Config & Patch ODROID-GO Target
+      - name: Restore Clean Upstream Configs & Apply Cyberdeck Pins
         run: |
-          git checkout -- components/retro-go/config.h || true
+          curl -sL https://githubusercontent.com -o components/retro-go/config.h
+          curl -sL https://githubusercontent.com -o components/retro-go/targets/odroid-go/config.h
+
           cat << 'EOF' >> components/retro-go/targets/odroid-go/config.h
 
-          // ===== CYBERDECK COMPLETE OVERRIDES =====
+          // ===== CYBERDECK PIN OVERRIDES =====
           #undef RG_TARGET_NAME
           #define RG_TARGET_NAME "CYBERDECK"
 
