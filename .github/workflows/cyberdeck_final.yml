@@ -10,12 +10,22 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Patch ODROID-GO Target with Cyberdeck Pins
+      - name: Append Cyberdeck Pins to ODROID-GO Config
         run: |
-          cat << 'EOF' > components/retro-go/targets/odroid-go/config.h
-          #define RG_TARGET_NAME             "CYBERDECK"
+          cat << 'EOF' >> components/retro-go/targets/odroid-go/config.h
 
-          // Storage (VSPI SD Card: MISO=19, MOSI=23, CLK=18, CS=5)
+          // ===== CYBERDECK OVERRIDES =====
+          #undef RG_TARGET_NAME
+          #define RG_TARGET_NAME "CYBERDECK"
+
+          #undef RG_STORAGE_DRIVER
+          #undef RG_STORAGE_HOST
+          #undef RG_STORAGE_SPEED
+          #undef RG_STORAGE_ROOT
+          #undef RG_GPIO_SDSPI_MISO
+          #undef RG_GPIO_SDSPI_MOSI
+          #undef RG_GPIO_SDSPI_CLK
+          #undef RG_GPIO_SDSPI_CS
           #define RG_STORAGE_DRIVER          1
           #define RG_STORAGE_HOST            SPI2_HOST
           #define RG_STORAGE_SPEED           SDMMC_FREQ_DEFAULT
@@ -25,11 +35,21 @@ jobs:
           #define RG_GPIO_SDSPI_CLK          GPIO_NUM_18
           #define RG_GPIO_SDSPI_CS           GPIO_NUM_5
 
-          // Audio (Dummy I2S pins to prevent pin conflict with buttons)
+          #undef RG_AUDIO_USE_INT_DAC
+          #undef RG_AUDIO_USE_EXT_DAC
           #define RG_AUDIO_USE_INT_DAC       0
           #define RG_AUDIO_USE_EXT_DAC       0
 
-          // Video (1.54" ST7789 240x320 GRAM -> 240x240 Landscape Rotation 3 + 80px Offset)
+          #undef RG_SCREEN_DRIVER
+          #undef RG_SCREEN_HOST
+          #undef RG_SCREEN_SPEED
+          #undef RG_SCREEN_TYPE
+          #undef RG_SCREEN_WIDTH
+          #undef RG_SCREEN_HEIGHT
+          #undef RG_SCREEN_ROTATE
+          #undef RG_SCREEN_VISIBLE_AREA
+          #undef RG_SCREEN_SAFE_AREA
+          #undef RG_SCREEN_INIT
           #define RG_SCREEN_DRIVER           0
           #define RG_SCREEN_HOST             SPI2_HOST
           #define RG_SCREEN_SPEED            SPI_MASTER_FREQ_40M
@@ -46,7 +66,8 @@ jobs:
               ILI9341_CMD(0x11);                                                                                           \
               ILI9341_CMD(0x29);
 
-          // Input (8 Digital Active-LOW Buttons, 5-field format with pullup & active level)
+          #undef RG_GAMEPAD_ADC_MAP
+          #undef RG_GAMEPAD_GPIO_MAP
           #define RG_GAMEPAD_GPIO_MAP {\
               {RG_KEY_UP,     GPIO_NUM_27, GPIO_PULLUP_ONLY, 0, 0},\
               {RG_KEY_DOWN,   GPIO_NUM_26, GPIO_PULLUP_ONLY, 0, 0},\
@@ -59,7 +80,13 @@ jobs:
               {RG_KEY_MENU,   GPIO_NUM_13, GPIO_PULLUP_ONLY, 0, 0},\
           }
 
-          // SPI Bus & Screen Pins
+          #undef RG_GPIO_LCD_MISO
+          #undef RG_GPIO_LCD_MOSI
+          #undef RG_GPIO_LCD_CLK
+          #undef RG_GPIO_LCD_CS
+          #undef RG_GPIO_LCD_DC
+          #undef RG_GPIO_LCD_BCKL
+          #undef RG_GPIO_LCD_RST
           #define RG_GPIO_LCD_MISO           GPIO_NUM_19
           #define RG_GPIO_LCD_MOSI           GPIO_NUM_23
           #define RG_GPIO_LCD_CLK            GPIO_NUM_18
