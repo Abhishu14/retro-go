@@ -1,4 +1,5 @@
 #define RG_TARGET_NAME             "CYBERDECK"
+#define RG_PATH_MAX                255
 
 // Storage (Explicit VSPI SD Card Pins: MISO=19, MOSI=23, CLK=18, CS=5)
 #define RG_STORAGE_DRIVER          1
