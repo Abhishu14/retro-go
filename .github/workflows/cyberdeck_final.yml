@@ -8,13 +8,11 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
+          repository: ducalex/retro-go
           submodules: recursive
 
-      - name: Restore Clean Upstream Configs & Apply Cyberdeck Pins
+      - name: Apply Cyberdeck Pins to ODROID-GO Config
         run: |
-          git fetch --depth 1 https://github.com master
-          git checkout FETCH_HEAD -- components/retro-go/config.h components/retro-go/targets/odroid-go/config.h
-
           cat << 'EOF' >> components/retro-go/targets/odroid-go/config.h
 
           // ===== CYBERDECK PIN OVERRIDES =====
