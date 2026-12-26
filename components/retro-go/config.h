@@ -27,8 +27,7 @@
     ILI9341_CMD(0x11);                                                                                           \
     ILI9341_CMD(0x29);
 
-// Input (8 Digital Active-LOW Buttons, ADC Disabled so it never auto-scrolls)
-#define RG_GAMEPAD_ADC_MAP {}
+// Input (8 Digital Active-LOW Buttons)
 #define RG_GAMEPAD_GPIO_MAP {\
     {RG_KEY_UP,     GPIO_NUM_27, GPIO_PULLUP_ONLY, 0},\
     {RG_KEY_DOWN,   GPIO_NUM_26, GPIO_PULLUP_ONLY, 0},\
