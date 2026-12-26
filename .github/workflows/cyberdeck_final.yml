@@ -59,11 +59,11 @@ jobs:
           #define RG_SCREEN_WIDTH            240
           #define RG_SCREEN_HEIGHT           240
           #define RG_SCREEN_ROTATE           0
-          #define RG_SCREEN_VISIBLE_AREA     {80, 0, 0, 0}
+          #define RG_SCREEN_VISIBLE_AREA     {0, 0, 0, 0}
           #define RG_SCREEN_SAFE_AREA        {0, 0, 0, 0}
           #define RG_SCREEN_PARTIAL_UPDATES  1
           #define RG_SCREEN_INIT()                                                                                         \
-              ILI9341_CMD(0x36, 0xA0);                                                                                     \
+              ILI9341_CMD(0x36, 0x60);                                                                                     \
               ILI9341_CMD(0x3A, 0x55);                                                                                     \
               ILI9341_CMD(0x21);                                                                                           \
               ILI9341_CMD(0x11);                                                                                           \
@@ -71,16 +71,17 @@ jobs:
 
           #undef RG_GAMEPAD_ADC_MAP
           #undef RG_GAMEPAD_GPIO_MAP
+          #define RG_GAMEPAD_ADC_MAP {}
           #define RG_GAMEPAD_GPIO_MAP {\
-              {RG_KEY_UP,     GPIO_NUM_27, GPIO_PULLUP_ONLY, 0},\
-              {RG_KEY_DOWN,   GPIO_NUM_26, GPIO_PULLUP_ONLY, 0},\
-              {RG_KEY_LEFT,   GPIO_NUM_25, GPIO_PULLUP_ONLY, 0},\
-              {RG_KEY_RIGHT,  GPIO_NUM_33, GPIO_PULLUP_ONLY, 0},\
-              {RG_KEY_A,      GPIO_NUM_16, GPIO_PULLUP_ONLY, 0},\
-              {RG_KEY_B,      GPIO_NUM_17, GPIO_PULLUP_ONLY, 0},\
-              {RG_KEY_START,  GPIO_NUM_13, GPIO_PULLUP_ONLY, 0},\
-              {RG_KEY_SELECT, GPIO_NUM_21, GPIO_PULLUP_ONLY, 0},\
-              {RG_KEY_MENU,   GPIO_NUM_13, GPIO_PULLUP_ONLY, 0},\
+              {RG_KEY_UP,     GPIO_NUM_27, GPIO_PULLUP_ONLY, 0, 0},\
+              {RG_KEY_DOWN,   GPIO_NUM_26, GPIO_PULLUP_ONLY, 0, 0},\
+              {RG_KEY_LEFT,   GPIO_NUM_25, GPIO_PULLUP_ONLY, 0, 0},\
+              {RG_KEY_RIGHT,  GPIO_NUM_33, GPIO_PULLUP_ONLY, 0, 0},\
+              {RG_KEY_A,      GPIO_NUM_16, GPIO_PULLUP_ONLY, 0, 0},\
+              {RG_KEY_B,      GPIO_NUM_17, GPIO_PULLUP_ONLY, 0, 0},\
+              {RG_KEY_START,  GPIO_NUM_13, GPIO_PULLUP_ONLY, 0, 0},\
+              {RG_KEY_SELECT, GPIO_NUM_21, GPIO_PULLUP_ONLY, 0, 0},\
+              {RG_KEY_MENU,   GPIO_NUM_21, GPIO_PULLUP_ONLY, 0, 0},\
           }
 
           #undef RG_GPIO_LCD_MISO
