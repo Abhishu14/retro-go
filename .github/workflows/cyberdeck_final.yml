@@ -49,6 +49,7 @@ jobs:
           #undef RG_SCREEN_ROTATE
           #undef RG_SCREEN_VISIBLE_AREA
           #undef RG_SCREEN_SAFE_AREA
+          #undef RG_SCREEN_PARTIAL_UPDATES
           #undef RG_SCREEN_INIT
           #define RG_SCREEN_DRIVER           0
           #define RG_SCREEN_HOST             SPI2_HOST
@@ -59,6 +60,7 @@ jobs:
           #define RG_SCREEN_ROTATE           0
           #define RG_SCREEN_VISIBLE_AREA     {80, 0, 0, 0}
           #define RG_SCREEN_SAFE_AREA        {0, 0, 0, 0}
+          #define RG_SCREEN_PARTIAL_UPDATES  1
           #define RG_SCREEN_INIT()                                                                                         \
               ILI9341_CMD(0x36, 0xA0);                                                                                     \
               ILI9341_CMD(0x3A, 0x55);                                                                                     \
