@@ -11,22 +11,13 @@ jobs:
           repository: ducalex/retro-go
           submodules: recursive
 
-      - name: Apply Cyberdeck Pins to ODROID-GO Config
+      - name: Set Clean Cyberdeck Hardware Config
         run: |
-          cat << 'EOF' >> components/retro-go/targets/odroid-go/config.h
+          cat << 'EOF' > components/retro-go/targets/odroid-go/config.h
+          // Target: Custom ESP32 Cyberdeck
+          #define RG_TARGET_NAME             "CYBERDECK"
 
-          // ===== CYBERDECK PIN OVERRIDES =====
-          #undef RG_TARGET_NAME
-          #define RG_TARGET_NAME "CYBERDECK"
-
-          #undef RG_STORAGE_DRIVER
-          #undef RG_STORAGE_HOST
-          #undef RG_STORAGE_SPEED
-          #undef RG_STORAGE_ROOT
-          #undef RG_GPIO_SDSPI_MISO
-          #undef RG_GPIO_SDSPI_MOSI
-          #undef RG_GPIO_SDSPI_CLK
-          #undef RG_GPIO_SDSPI_CS
+          // Storage (VSPI SD Card: MISO=19, MOSI=23, CLK=18, CS=5)
           #define RG_STORAGE_DRIVER          1
           #define RG_STORAGE_HOST            SPI2_HOST
           #define RG_STORAGE_SPEED           SDMMC_FREQ_DEFAULT
@@ -36,22 +27,11 @@ jobs:
           #define RG_GPIO_SDSPI_CLK          GPIO_NUM_18
           #define RG_GPIO_SDSPI_CS           GPIO_NUM_5
 
-          #undef RG_AUDIO_USE_INT_DAC
-          #undef RG_AUDIO_USE_EXT_DAC
+          // Audio (Disabled so GPIO 25/26 remain free for D-Pad LEFT/DOWN)
           #define RG_AUDIO_USE_INT_DAC       0
           #define RG_AUDIO_USE_EXT_DAC       0
 
-          #undef RG_SCREEN_DRIVER
-          #undef RG_SCREEN_HOST
-          #undef RG_SCREEN_SPEED
-          #undef RG_SCREEN_TYPE
-          #undef RG_SCREEN_WIDTH
-          #undef RG_SCREEN_HEIGHT
-          #undef RG_SCREEN_ROTATE
-          #undef RG_SCREEN_VISIBLE_AREA
-          #undef RG_SCREEN_SAFE_AREA
-          #undef RG_SCREEN_PARTIAL_UPDATES
-          #undef RG_SCREEN_INIT
+          // Video (1.54" ST7789 240x320 GRAM -> Upright 240x240 Landscape)
           #define RG_SCREEN_DRIVER           0
           #define RG_SCREEN_HOST             SPI2_HOST
           #define RG_SCREEN_SPEED            SPI_MASTER_FREQ_40M
@@ -69,28 +49,29 @@ jobs:
               ILI9341_CMD(0x11);                                                                                           \
               ILI9341_CMD(0x29);
 
-          #undef RG_GAMEPAD_ADC_MAP
-          #undef RG_GAMEPAD_GPIO_MAP
-          #define RG_GAMEPAD_ADC_MAP {}
+          // Input (8 Digital Active-LOW Buttons — 4-field struct: key, gpio, pull, level=0)
+          #define RG_GAMEPAD_DEBOUNCE_PRESS   2
+          #define RG_GAMEPAD_DEBOUNCE_RELEASE 2
           #define RG_GAMEPAD_GPIO_MAP {\
-              {RG_KEY_UP,     GPIO_NUM_27, GPIO_PULLUP_ONLY, 0, 0},\
-              {RG_KEY_DOWN,   GPIO_NUM_26, GPIO_PULLUP_ONLY, 0, 0},\
-              {RG_KEY_LEFT,   GPIO_NUM_25, GPIO_PULLUP_ONLY, 0, 0},\
-              {RG_KEY_RIGHT,  GPIO_NUM_33, GPIO_PULLUP_ONLY, 0, 0},\
-              {RG_KEY_A,      GPIO_NUM_16, GPIO_PULLUP_ONLY, 0, 0},\
-              {RG_KEY_B,      GPIO_NUM_17, GPIO_PULLUP_ONLY, 0, 0},\
-              {RG_KEY_START,  GPIO_NUM_13, GPIO_PULLUP_ONLY, 0, 0},\
-              {RG_KEY_SELECT, GPIO_NUM_21, GPIO_PULLUP_ONLY, 0, 0},\
-              {RG_KEY_MENU,   GPIO_NUM_21, GPIO_PULLUP_ONLY, 0, 0},\
+              {RG_KEY_UP,     GPIO_NUM_27, GPIO_PULLUP_ONLY, 0},\
+              {RG_KEY_DOWN,   GPIO_NUM_26, GPIO_PULLUP_ONLY, 0},\
+              {RG_KEY_LEFT,   GPIO_NUM_25, GPIO_PULLUP_ONLY, 0},\
+              {RG_KEY_RIGHT,  GPIO_NUM_33, GPIO_PULLUP_ONLY, 0},\
+              {RG_KEY_A,      GPIO_NUM_16, GPIO_PULLUP_ONLY, 0},\
+              {RG_KEY_B,      GPIO_NUM_17, GPIO_PULLUP_ONLY, 0},\
+              {RG_KEY_START,  GPIO_NUM_13, GPIO_PULLUP_ONLY, 0},\
+              {RG_KEY_SELECT, GPIO_NUM_21, GPIO_PULLUP_ONLY, 0},\
+              {RG_KEY_MENU,   GPIO_NUM_21, GPIO_PULLUP_ONLY, 0},\
           }
 
-          #undef RG_GPIO_LCD_MISO
-          #undef RG_GPIO_LCD_MOSI
-          #undef RG_GPIO_LCD_CLK
-          #undef RG_GPIO_LCD_CS
-          #undef RG_GPIO_LCD_DC
-          #undef RG_GPIO_LCD_BCKL
-          #undef RG_GPIO_LCD_RST
+          // Battery (Static 100% — disables floating ADC reads on GPIO 36)
+          #define RG_BATTERY_DRIVER                0
+          #define RG_BATTERY_CALC_PERCENT(raw)     (100)
+          #define RG_BATTERY_CALC_VOLTAGE(raw)     (4.2f)
+          #define RG_BATTERY_UPDATE_THRESHOLD      1.0f
+          #define RG_BATTERY_UPDATE_THRESHOLD_VOLT 0.1f
+
+          // SPI Bus & Screen Pins
           #define RG_GPIO_LCD_MISO           GPIO_NUM_19
           #define RG_GPIO_LCD_MOSI           GPIO_NUM_23
           #define RG_GPIO_LCD_CLK            GPIO_NUM_18
