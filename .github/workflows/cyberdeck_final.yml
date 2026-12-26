@@ -10,8 +10,9 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Append Cyberdeck Pins to ODROID-GO Config
+      - name: Restore Main Config & Patch ODROID-GO Target
         run: |
+          git checkout -- components/retro-go/config.h || true
           cat << 'EOF' >> components/retro-go/targets/odroid-go/config.h
 
           // ===== CYBERDECK COMPLETE OVERRIDES =====
@@ -68,11 +69,6 @@ jobs:
               ILI9341_CMD(0x11);                                                                                           \
               ILI9341_CMD(0x29);
 
-          #undef RG_GAMEPAD_DEBOUNCE_PRESS
-          #undef RG_GAMEPAD_DEBOUNCE_RELEASE
-          #define RG_GAMEPAD_DEBOUNCE_PRESS   2
-          #define RG_GAMEPAD_DEBOUNCE_RELEASE 2
-
           #undef RG_GAMEPAD_ADC_MAP
           #undef RG_GAMEPAD_GPIO_MAP
           #define RG_GAMEPAD_GPIO_MAP {\
@@ -86,17 +82,6 @@ jobs:
               {RG_KEY_SELECT, GPIO_NUM_21, GPIO_PULLUP_ONLY, 0},\
               {RG_KEY_MENU,   GPIO_NUM_13, GPIO_PULLUP_ONLY, 0},\
           }
-
-          #undef RG_BATTERY_DRIVER
-          #undef RG_BATTERY_CALC_PERCENT
-          #undef RG_BATTERY_CALC_VOLTAGE
-          #undef RG_BATTERY_UPDATE_THRESHOLD
-          #undef RG_BATTERY_UPDATE_THRESHOLD_VOLT
-          #define RG_BATTERY_DRIVER                0
-          #define RG_BATTERY_CALC_PERCENT(raw)     (100)
-          #define RG_BATTERY_CALC_VOLTAGE(raw)     (4.2f)
-          #define RG_BATTERY_UPDATE_THRESHOLD      1.0f
-          #define RG_BATTERY_UPDATE_THRESHOLD_VOLT 0.1f
 
           #undef RG_GPIO_LCD_MISO
           #undef RG_GPIO_LCD_MOSI
