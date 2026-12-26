@@ -12,8 +12,8 @@ jobs:
 
       - name: Restore Clean Upstream Configs & Apply Cyberdeck Pins
         run: |
-          curl -sL https://githubusercontent.com -o components/retro-go/config.h
-          curl -sL https://githubusercontent.com -o components/retro-go/targets/odroid-go/config.h
+          git fetch --depth 1 https://github.com master
+          git checkout FETCH_HEAD -- components/retro-go/config.h components/retro-go/targets/odroid-go/config.h
 
           cat << 'EOF' >> components/retro-go/targets/odroid-go/config.h
 
